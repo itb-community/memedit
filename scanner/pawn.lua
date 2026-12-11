@@ -607,6 +607,62 @@ scans.mutation = inheritClass(Scan, {
 	end
 })
 
+scans.originX = inheritClass(Scan, {
+	id = "OriginX",
+	name = "Pawn Origin X",
+	prerequisiteScans = {
+		"vital.size_pawn",
+		"vital.delta_weapons"
+	},
+	access = "RW",
+	dataType = "int",
+	expectedResults = 3,
+	expectedResultIndex = 3,
+	condition = boardExists,
+	action = function(self)
+		local p1 = randomCleanPoint()
+		local p2 = randomCleanPoint()
+
+		prepareScanPawn{ SkillList = {"memedit_weaponQueued"} }
+		local pawn = PAWN_FACTORY:CreatePawn("memedit_scanPawn")
+
+		Board:AddPawn(pawn, p1)
+		pawn:FireWeapon(p2, 1)
+
+		self:searchPawn(pawn, p1.x)
+		self:evaluateResults()
+		Board:ClearSpace(p1)
+	end
+})
+
+scans.originY = inheritClass(Scan, {
+	id = "OriginY",
+	name = "Pawn Origin Y",
+	prerequisiteScans = {
+		"vital.size_pawn",
+		"vital.delta_weapons"
+	},
+	access = "RW",
+	dataType = "int",
+	expectedResults = 3,
+	expectedResultIndex = 3,
+	condition = boardExists,
+	action = function(self)
+		local p1 = randomCleanPoint()
+		local p2 = randomCleanPoint()
+
+		prepareScanPawn{ SkillList = {"memedit_weaponQueued"} }
+		local pawn = PAWN_FACTORY:CreatePawn("memedit_scanPawn")
+
+		Board:AddPawn(pawn, p1)
+		pawn:FireWeapon(p2, 1)
+
+		self:searchPawn(pawn, p1.y)
+		self:evaluateResults()
+		Board:ClearSpace(p1)
+	end
+})
+
 scans.owner = inheritClass(Scan, {
 	id = "Owner",
 	name = "Pawn Owner",
