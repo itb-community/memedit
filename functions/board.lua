@@ -583,6 +583,47 @@ local function onBoardClassInitialized(BoardClass, board)
 
 		self:SetFrozenVanilla(loc, frozen)
 	end
+
+	BoardClass.SetPopulatedVanilla = board.SetPopulated
+	BoardClass.SetPopulated = function(self, populated, loc, skipAnimation)
+		Assert.Equals("userdata", type(self), "Argument #0")
+		Assert.Equals("boolean", type(populated), "Argument #1")
+		Assert.TypePoint(loc, "Argument #2")
+		Assert.Equals({"nil", "boolean"}, type(skipAnimation), "Argument #3")
+
+		if not self:IsValid(loc) then
+			return
+		end
+
+		local memedit = memedit:get()
+		-- If we are unpopulating and skipping, we need to use the memedit function
+		-- Otherwise, just use the vanilla
+		if memedit and skipAnimation == true and not populated then
+			try(function()
+				local peoplePopulated = self:GetPeoplePopulated(loc)
+				local peopleEvacuated = self:GetPeopleEvacuated(loc)
+				-- If we do not call the vanilla, it will show as populated still
+				-- visually. If we just set the populated to 0, call vanilla, then
+				-- set the evacuated, it will still trigger for up to ~2 seconds
+				-- after but if we do it this way with both, we can set immediately
+				-- and avoid the anim. I don't know why its like this but it works
+				self:SetPeoplePopulated(loc, 0)
+				memedit.board.setPopulated(loc, false)
+				self:SetPopulatedVanilla(false, loc)
+				self:SetPeopleEvacuated(loc, peopleEvacuated + peoplePopulated)
+			end)
+			:catch(function(err)
+				error(string.format(
+						"memedit.dll: %s",
+						tostring(err)
+				))
+			end)
+
+			return
+		end
+
+		self:SetPopulatedVanilla(populated, loc)
+	end
 end
 
 modApi.events.onBoardClassInitialized:subscribe(onBoardClassInitialized)

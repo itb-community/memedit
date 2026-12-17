@@ -299,6 +299,14 @@ testsuite.test_People = function()
 		Assert.Equals(0, Board:GetPeoplePopulated(p))
 		Assert.Equals(people, Board:GetPeopleEvacuated(p))
 
+		Board:SetTerrain(p, TERRAIN_BUILDING)
+		Board:SetPopulated(true, p)
+		Board:SetPeoplePopulated(p, people)
+		Board:SetPeopleEvacuated(p, 0)
+		Board:SetPopulated(false, p, true)
+		Assert.Equals(0, Board:GetPeoplePopulated(p))
+		Assert.Equals(people, Board:GetPeopleEvacuated(p))
+
 		-- And Repopulating does NOT switch the poeple value back but just
 		-- sets the populated flag to true so we don't call that. 
 

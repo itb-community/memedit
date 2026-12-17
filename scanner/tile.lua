@@ -315,6 +315,26 @@ scans.uniqueBuildingName = inheritClass(Scan, {
 	},
 })
 
+scans.populated = inheritClass(Scan, {
+	id = "Populated",
+	name = "Tile Building Populated",
+	prerequisiteScans = tilePreRequisites,
+	access = "RW",
+	dataType = "bool",
+	condition = boardExists,
+	actions = {
+		function(self)
+			local p = randomCleanPoint()
+			Board:SetTerrain(p, TERRAIN_BUILDING)
+			local isPopulated = math.random(0, 1)
+			Board:SetPopulated(isPopulated == 1, p)
+			self:searchTile(p, isPopulated, "byte")
+			self:evaluateResults()
+			Board:ClearSpace(p)
+		end
+	},
+})
+
 scans.peopleEvacuated = inheritClass(Scan, {
 	id = "PeopleEvacuated",
 	name = "Tile population evacuated value (people2 for buildings)",

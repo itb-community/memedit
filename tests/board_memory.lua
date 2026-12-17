@@ -88,6 +88,31 @@ testsuite.test_tile_shield = function()
 	return true
 end
 
+testsuite.test_tile_populated = function()
+	Tests.RequireBoard()
+	Tests.RequireMemedit()
+	local p = Tests.GetCleanTile()
+
+	Board:SetTerrain(p, TERRAIN_BUILDING)
+	Board:SetPopulated(true, p)
+	Board:SetPeoplePopulated(p, 2)
+	Board:SetPeopleEvacuated(p, 0)
+	Assert.Equals(true, memedit.dll.board.isPopulated(p))
+
+	Board:SetPopulated(false, p, true)
+	Assert.Equals(false, memedit.dll.board.isPopulated(p))
+	Assert.Equals(0, Board:GetPeoplePopulated(p))
+	Assert.Equals(2, Board:GetPeopleEvacuated(p))
+
+	Board:SetPopulated(true, p, true)
+	Assert.Equals(true, memedit.dll.board.isPopulated(p))
+
+	Board:ClearSpace(p)
+	Board:SetPeoplePopulated(p, 0)
+	Board:SetPeopleEvacuated(p, 0)
+	return true
+end
+
 testsuite.test_tile_smoke = function()
 	Tests.RequireBoard()
 	Tests.RequireMemedit()
