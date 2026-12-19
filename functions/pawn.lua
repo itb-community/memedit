@@ -25,6 +25,7 @@ function onPawnClassInitialized(BoardPawn, pawn)
 	BoardPawn.IsWeaponEquippedVanilla = BoardPawn.IsWeaponEquipped
 	BoardPawn.IsWeaponPoweredVanilla = BoardPawn.IsWeaponPowered
 	BoardPawn.SetAcidVanilla = pawn.SetAcid
+	BoardPawn.SetFireVanilla = pawn.SetFire
 	BoardPawn.SetFrozenVanilla = pawn.SetFrozen
 	BoardPawn.SetMechVanilla = pawn.SetMech
 	BoardPawn.SetShieldVanilla = pawn.SetShield
@@ -991,6 +992,28 @@ function onPawnClassInitialized(BoardPawn, pawn)
 					tostring(err)
 			))
 		end)
+	end
+
+	BoardPawn.SetFire = function(self, fire)
+		Assert.Equals("userdata", type(self), "Argument #0")
+		Assert.Equals("boolean", type(fire), "Argument #1")
+
+		local memedit = memedit:get()
+		if memedit then
+			try(function()
+				memedit.pawn.setFire(self, fire)
+			end)
+			:catch(function(err)
+				error(string.format(
+						"memedit.dll: %s",
+						tostring(err)
+				))
+			end)
+
+			return
+		end
+
+		self:SetFireVanilla(fire)
 	end
 
 	BoardPawn.SetFlying = function(self, flying)
